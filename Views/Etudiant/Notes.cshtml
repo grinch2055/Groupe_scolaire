@@ -1,0 +1,100 @@
+@model EcoleTawhida.Models.Etudiant
+@{
+    ViewData["Title"] = "Mes Notes";
+}
+
+<div class="container py-4 fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary"><i class="bi bi-journal-text me-2"></i>Mes Notes</h2>
+        <button onclick="window.print()" class="btn btn-outline-primary rounded-pill">
+            <i class="bi bi-file-earmark-pdf me-2"></i>Télécharger Bulletin
+        </button>
+    </div>
+
+    <div class="card shadow border-0 overflow-hidden">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="py-3 ps-4 text-uppercase small text-muted">Module</th>
+                        <th class="text-center text-uppercase small text-muted">Coefficient</th>
+                        <th class="text-center text-uppercase small text-muted">Note / 20</th>
+                        <th class="text-center text-uppercase small text-muted">Appréciation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model?.Notes != null && Model.Notes.Any())
+                    {
+                        foreach (var note in Model.Notes)
+                        {
+                            string colorClass = note.Valeur >= 10 ? "text-success" : "text-danger";
+                            string badgeClass = note.Valeur >= 10 ? "bg-success" : "bg-danger";
+                            string mention = "";
+                            if (note.Valeur >= 16) { mention = "Très Bien"; }
+                            else if (note.Valeur >= 14) { mention = "Bien"; }
+                            else if (note.Valeur >= 12) { mention = "Assez Bien"; }
+                            else if (note.Valeur >= 10) { mention = "Passable"; }
+                            else { mention = "Insuffisant"; }
+
+                            <tr>
+                                <td class="ps-4 fw-medium">@note.Module?.Nom</td>
+                                <td class="text-center text-muted">1</td>
+                                <td class="text-center fw-bold @colorClass fs-5">@note.Valeur.ToString("0.##")</td>
+                                <td class="text-center">
+                                    <span class="badge @badgeClass bg-opacity-75 rounded-pill px-3">@mention</span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">
+                                <i class="bi bi-clipboard-x fs-1 d-block mb-2 opacity-50"></i>
+                                <span class="fs-5">Aucune note disponible pour le moment.</span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model?.Notes != null && Model.Notes.Any())
+        {
+             <div class="card-footer bg-light py-3 border-0">
+                <div class="d-flex justify-content-end align-items-center">
+                    <span class="text-uppercase small text-muted fw-bold me-3">Moyenne Générale :</span>
+                    <span class="fs-4 fw-bold text-primary">@Model.Notes.Average(n => n.Valeur).ToString("0.00") / 20</span>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="mt-4 text-center d-print-none">
+        <a asp-action="Index" class="btn btn-link text-muted text-decoration-none">
+            <i class="bi bi-arrow-left me-1"></i> Retour au tableau de bord
+        </a>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        body * {
+            visibility: hidden;
+        }
+        .container, .container * {
+            visibility: visible;
+        }
+        .container {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        .d-print-none {
+            display: none !important;
+        }
+        .card {
+            box-shadow: none !important;
+            border: 1px solid #ddd !important;
+        }
+    }
+</style>

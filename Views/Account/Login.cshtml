@@ -1,0 +1,49 @@
+@model EcoleTawhida.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="container h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100" style="min-height: 80vh;">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+            <div class="card shadow-lg border-0 rounded-4 fade-in">
+                <div class="card-body p-5 text-center">
+                    
+                    <div class="mb-4">
+                        <h2 class="fw-bold mb-2 text-uppercase text-primary">Bienvenue</h2>
+                        <p class="text-muted mb-5">Veuillez vous connecter à votre espace</p>
+                    </div>
+
+                    <form asp-action="Login" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+                        
+                        <div class="form-floating mb-4">
+                            <input asp-for="Email" class="form-control rounded-pill px-4" placeholder="name@example.com" />
+                            <label asp-for="Email" class="px-4">Adresse Email</label>
+                            <span asp-validation-for="Email" class="text-danger small ps-3"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="Password" class="form-control rounded-pill px-4" placeholder="Mot de passe" type="password" />
+                            <label asp-for="Password" class="px-4">Mot de passe</label>
+                            <span asp-validation-for="Password" class="text-danger small ps-3"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg rounded-pill shadow-sm" type="submit">
+                                <i class="bi bi-box-arrow-in-right me-2"></i> Se connecter
+                            </button>
+                        </div>
+
+                        <hr class="my-4">
+                        
+                        <div class="text-center text-muted small">
+                            <p class="mb-0">GS TAWHIDA - Portail de Gestion Scolaire</p>
+                            <p>© @DateTime.Now.Year Tous droits réservés</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,292 @@
+:root {
+    /* Color Palette - GS TAWHIDA */
+    --primary-color: #1e3a8a;       /* Deep Royal Blue */
+    --primary-hover: #172554;       /* Darker Blue */
+    --secondary-color: #64748b;     /* Slate Gray */
+    --accent-color: #f59e0b;        /* Amber/Gold */
+    --accent-hover: #d97706;        /* Darker Amber */
+    --success-color: #10b981;       /* Emerald Green */
+    --info-color: #0ea5e9;          /* Sky Blue */
+    --warning-color: #f59e0b;       /* Amber */
+    --danger-color: #ef4444;        /* Red */
+    
+    --bg-light: #f8fafc;            /* Very Light Blue-Gray Background */
+    --bg-white: #ffffff;
+    --text-main: #1e293b;           /* Dark Slate */
+    --text-muted: #64748b;
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    
+    --border-radius: 0.75rem;       /* 12px */
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin-bottom: 60px;
+}
+
+/* Typography & Links */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* Button Overrides */
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* Focus States */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--info-color);
+  border-color: var(--info-color);
+}
+
+/* Layout Core */
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+/* Card Improvements */
+.card {
+    background-color: var(--bg-white);
+    border: none !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.no-hover:hover {
+    transform: none;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    overflow: hidden;
+}
+
+.dashboard-card .bi {
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover .bi {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Navbar Customization */
+.navbar-custom {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover)) !important;
+    box-shadow: var(--shadow-md);
+}
+
+ 
+
+.nav-link {
+    font-weight: 500;
+}
+
+/* Navigation Active State */
+.nav-link.fw-bold.text-warning {
+    color: var(--accent-color) !important;
+    position: relative;
+}
+
+.nav-link.fw-bold.text-warning::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 3px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* Table Improvements */
+.table {
+    background-color: var(--bg-white);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.table thead th {
+    background-color: rgba(30, 58, 138, 0.05); /* Light Primary */
+    color: var(--primary-color);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid rgba(30, 58, 138, 0.1);
+}
+
+.table-hover tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(30, 58, 138, 0.02);
+}
+
+/* Utilities */
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; }
+.text-accent { color: var(--accent-color) !important; }
+.bg-accent { background-color: var(--accent-color) !important; }
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md) !important;
+    background-color: var(--bg-white);
+}
+
+.icon-shape {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer */
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    background-color: var(--bg-white);
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.home-body {
+    background-image: url("/images/gs-tawhida-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+
+.home-body .footer {
+    background-color: transparent !important;
+    border-top: none !important;
+}
+
+.login-body {
+    background-image: url("/images/gs-tawhida-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+.home-body {
+    background-color: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.home-body .footer {
+    background-color: transparent !important;
+    border-top: none !important;
+}
+.hero-bg {
+    position: relative;
+    background-image: url("/images/gs-tawhida-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+}
+
+.hero-content {
+    position: relative;
+}
+
+.glass {
+    background: rgba(255,255,255,0.6) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.4) !important;
+}
+
+.glass-dark {
+    background: rgba(13,110,253,0.2) !important;
+    backdrop-filter: blur(6px);
+}

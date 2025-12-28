@@ -1,0 +1,78 @@
+@model EcoleTawhida.ViewModels.CreateEtudiantViewModel
+
+@{
+    ViewData["Title"] = "Ajouter Étudiant";
+}
+
+<h1>Ajouter un Étudiant</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="CreateEtudiant">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="NumInscription" class="form-label"></label>
+                        <input asp-for="NumInscription" class="form-control" />
+                        <span asp-validation-for="NumInscription" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Nom" class="form-label"></label>
+                        <input asp-for="Nom" class="form-control" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Prenom" class="form-label"></label>
+                        <input asp-for="Prenom" class="form-control" />
+                        <span asp-validation-for="Prenom" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" type="password" class="form-control" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="FiliereId" class="form-label"></label>
+                        <select asp-for="FiliereId" class ="form-select" asp-items="ViewBag.FiliereId"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Niveau" class="form-label"></label>
+                        <select asp-for="Niveau" class="form-select">
+                            <option value="1ère année">1ère année</option>
+                            <option value="2ème année">2ème année</option>
+                            <option value="3ème année">3ème année</option>
+                        </select>
+                        <span asp-validation-for="Niveau" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="AnneeUniversitaire" class="form-label"></label>
+                        <input asp-for="AnneeUniversitaire" class="form-control" placeholder="ex: 2024-2025" />
+                        <span asp-validation-for="AnneeUniversitaire" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Statut" class="form-label"></label>
+                        <select asp-for="Statut" class="form-select">
+                            <option value="Actif">Actif</option>
+                            <option value="Suspendu">Suspendu</option>
+                        </select>
+                        <span asp-validation-for="Statut" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <input type="submit" value="Ajouter" class="btn btn-primary" />
+                        <a asp-action="Etudiants" class="btn btn-secondary">Retour</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

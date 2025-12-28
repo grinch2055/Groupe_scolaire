@@ -1,0 +1,32 @@
+@model EcoleTawhida.Models.Filiere
+
+@{
+    ViewData["Title"] = "Ajouter Filière";
+}
+
+<h1>Ajouter une Filière</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="CreateFiliere">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label asp-for="Nom" class="form-label"></label>
+                        <input asp-for="Nom" class="form-control" />
+                        <span asp-validation-for="Nom" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <input type="submit" value="Ajouter" class="btn btn-primary" />
+                        <a asp-action="Filieres" class="btn btn-secondary">Retour</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

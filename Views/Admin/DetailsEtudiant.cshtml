@@ -1,0 +1,100 @@
+@model EcoleTawhida.Models.Etudiant
+
+@{
+    ViewData["Title"] = "Détails Étudiant";
+}
+
+<div class="container mt-4 fade-in">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">Informations Étudiant</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">@Model.User?.Nom @Model.User?.Prenom</h5>
+                    <p class="card-text text-muted">@Model.User?.Email</p>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-5">N° Inscription</dt>
+                        <dd class="col-sm-7">@Model.NumInscription</dd>
+
+                        <dt class="col-sm-5">Filière</dt>
+                        <dd class="col-sm-7">@Model.Filiere?.Nom</dd>
+
+                        <dt class="col-sm-5">Niveau</dt>
+                        <dd class="col-sm-7">@Model.Niveau</dd>
+
+                        <dt class="col-sm-5">Année Univ.</dt>
+                        <dd class="col-sm-7">@Model.AnneeUniversitaire</dd>
+
+                        <dt class="col-sm-5">Statut</dt>
+                        <dd class="col-sm-7">
+                             @if(Model.Statut == "Actif")
+                            {
+                                <span class="badge bg-success">Actif</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">@Model.Statut</span>
+                            }
+                        </dd>
+                    </dl>
+                    <div class="d-grid gap-2">
+                        <a asp-action="EditEtudiant" asp-route-id="@Model.Id" class="btn btn-warning">Modifier</a>
+                        <a asp-action="Etudiants" class="btn btn-secondary">Retour à la liste</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Relevé de Notes</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.Notes != null && Model.Notes.Any())
+                    {
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Note / 20</th>
+                                    <th>Appréciation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var note in Model.Notes)
+                                {
+                                    <tr>
+                                        <td>@note.Module?.Nom</td>
+                                        <td><span class="badge bg-primary rounded-pill">@note.Valeur</span></td>
+                                        <td>
+                                            @if (note.Valeur >= 16) { <span class="text-success fw-bold">Très Bien</span> }
+                                            else if (note.Valeur >= 14) { <span class="text-success">Bien</span> }
+                                            else if (note.Valeur >= 12) { <span class="text-info">Assez Bien</span> }
+                                            else if (note.Valeur >= 10) { <span class="text-warning">Passable</span> }
+                                            else { <span class="text-danger">Insuffisant</span> }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-light fw-bold">
+                                    <td>Moyenne Générale</td>
+                                    <td>@Model.Notes.Average(n => n.Valeur).ToString("0.00") / 20</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">Aucune note enregistrée pour cet étudiant.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

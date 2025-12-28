@@ -1,0 +1,128 @@
+@{
+    ViewData["Title"] = "Tableau de Bord Direction";
+}
+
+<div class="container fade-in py-4">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="fw-bold text-dark mb-1">Tableau de Bord</h1>
+            <p class="text-muted mb-0">Bienvenue dans l'espace d'administration de l'École Tawhida</p>
+        </div>
+        <div class="d-none d-md-block">
+            <span class="badge bg-light text-dark border p-2">
+                <i class="bi bi-calendar-event me-2"></i> @DateTime.Now.ToString("dd MMMM yyyy")
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Carte Étudiants -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 overflow-hidden dashboard-card">
+                <div class="card-body p-4 position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-uppercase text-muted fw-bold small mb-2">Étudiants Inscrits</h6>
+                            <h2 class="display-5 fw-bold text-primary mb-0">@ViewBag.StudentCount</h2>
+                        </div>
+                        <div class="icon-shape bg-primary bg-opacity-10 text-primary rounded-3 p-3">
+                            <i class="bi bi-people-fill fs-3"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a asp-action="Etudiants" class="btn btn-sm btn-outline-primary stretched-link rounded-pill px-3">
+                            Gérer les étudiants <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                    <!-- Decorative circle -->
+                    <div class="position-absolute top-0 end-0 mt-n4 me-n4 opacity-10">
+                         <i class="bi bi-people-fill" style="font-size: 10rem; color: var(--bs-primary);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carte Filières -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 overflow-hidden dashboard-card">
+                <div class="card-body p-4 position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-uppercase text-muted fw-bold small mb-2">Filières Actives</h6>
+                            <h2 class="display-5 fw-bold text-success mb-0">@ViewBag.FiliereCount</h2>
+                        </div>
+                        <div class="icon-shape bg-success bg-opacity-10 text-success rounded-3 p-3">
+                            <i class="bi bi-diagram-3-fill fs-3"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a asp-action="Filieres" class="btn btn-sm btn-outline-success stretched-link rounded-pill px-3">
+                            Gérer les filières <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                     <!-- Decorative circle -->
+                    <div class="position-absolute top-0 end-0 mt-n4 me-n4 opacity-10">
+                         <i class="bi bi-diagram-3-fill" style="font-size: 10rem; color: var(--bs-success);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carte Modules -->
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100 overflow-hidden dashboard-card">
+                <div class="card-body p-4 position-relative">
+                    <div class="d-flex justify-content-between align-items-start z-1 position-relative">
+                        <div>
+                            <h6 class="text-uppercase text-muted fw-bold small mb-2">Modules Enseignés</h6>
+                            <h2 class="display-5 fw-bold text-info mb-0">@ViewBag.ModuleCount</h2>
+                        </div>
+                        <div class="icon-shape bg-info bg-opacity-10 text-info rounded-3 p-3">
+                            <i class="bi bi-book-fill fs-3"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <a asp-action="Modules" class="btn btn-sm btn-outline-info stretched-link rounded-pill px-3">
+                            Gérer les modules <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                     <!-- Decorative circle -->
+                    <div class="position-absolute top-0 end-0 mt-n4 me-n4 opacity-10">
+                         <i class="bi bi-book-fill" style="font-size: 10rem; color: var(--bs-info);"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h5 class="fw-bold mb-3 text-secondary"><i class="bi bi-lightning-charge-fill text-warning me-2"></i>Actions Rapides</h5>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-action="CreateEtudiant" class="card card-body border-0 shadow-sm text-center text-decoration-none text-dark hover-lift h-100">
+                <i class="bi bi-person-plus-fill fs-2 text-primary mb-2"></i>
+                <span class="fw-medium">Nouvel Étudiant</span>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-action="Notes" class="card card-body border-0 shadow-sm text-center text-decoration-none text-dark hover-lift h-100">
+                <i class="bi bi-pencil-square fs-2 text-warning mb-2"></i>
+                <span class="fw-medium">Saisir des Notes</span>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a asp-action="Filieres" class="card card-body border-0 shadow-sm text-center text-decoration-none text-dark hover-lift h-100">
+                <i class="bi bi-plus-circle fs-2 text-success mb-2"></i>
+                <span class="fw-medium">Nouvelle Filière</span>
+            </a>
+        </div>
+         <div class="col-md-3 mb-3">
+            <a asp-action="Modules" class="card card-body border-0 shadow-sm text-center text-decoration-none text-dark hover-lift h-100">
+                <i class="bi bi-journal-plus fs-2 text-info mb-2"></i>
+                <span class="fw-medium">Nouveau Module</span>
+            </a>
+        </div>
+    </div>
+</div>
